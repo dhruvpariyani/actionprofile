@@ -22,4 +22,4 @@ jobs:
          - name: Run Tests on main branch
            run: mvn test
          - name: checkstyle
-           run: mvn checkstyle:checkstyle  
+           run: mvn checkstyle:checkstyle
