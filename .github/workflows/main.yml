@@ -1,7 +1,8 @@
 name: Build Job
-on: 
+
+on:
   push:
-    branches: 
+    branches:
       - main
 
 jobs:
@@ -11,9 +12,15 @@ jobs:
       - name: Code checkout
         uses: actions/checkout@v4
 
-      - name: Maven Build
-        run: mvn install
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17' # Change to 11, 21, or your project's Java version
+          cache: 'maven'
 
+      - name: Maven Build
+        run: mvn clean install -DskipTests
 
   Testing:
     runs-on: ubuntu-latest
@@ -21,6 +28,13 @@ jobs:
     steps:
       - name: Code checkout
         uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17' # Match the version used in Build
+          cache: 'maven'
 
       - name: Run tests on main branch
         run: mvn test
