@@ -1,6 +1,9 @@
 name: Build Job
 on: 
-  push:
+#  push:
+#    branches: 
+#      - main
+  pull_request:
     branches: 
       - main
 
@@ -10,9 +13,17 @@ jobs:
     steps:
       - name: Code checkout
         uses: actions/checkout@v4
+<<<<<<< HEAD
 
       - name: Maven Build
         run: mvn install -DskipTests
+=======
+        with:
+          fetch-depth: 0
+
+      - name: Maven Build
+        run: mvn install
+>>>>>>> 00a52fe (first pull request)
 
 
   Testing:
