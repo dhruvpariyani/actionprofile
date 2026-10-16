@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
 
       - name: Maven Build
-        run: mvn install -Dskiptests
+        run: mvn install -DskipTests
 
 
   Testing:
