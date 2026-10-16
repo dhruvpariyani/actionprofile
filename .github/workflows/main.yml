@@ -19,6 +19,16 @@ jobs:
       - name: Maven Build
         run: mvn install -DskipTests
 
+      - name: Upload Build Artifacts (WAR)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vprofile-app
+          path: target/*.war
+
+      - name: Notify if Build Fails
+        if: failure()
+        run: echo "Build failed. Please check the logs for details."    
+
 
   Testing:
     runs-on: ubuntu-latest
