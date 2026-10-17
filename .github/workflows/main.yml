@@ -15,8 +15,6 @@ jobs:
     steps:
       - name: Code checkout
         uses: actions/checkout@v4
-<<<<<<< HEAD
-
       - name: Maven Build
         run: mvn install -DskipTests
 =======
