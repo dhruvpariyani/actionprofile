@@ -7,21 +7,19 @@ on:
     branches: 
       - main
 permissions:
-  content: read
+  contents: read
 
 jobs:
   Build:
     runs-on: ubuntu-latest
     steps:
       - name: Code checkout
-        uses: actions/checkout@v4
-      - name: Maven Build
-        run: mvn install -DskipTests
-        with:
+        uses: actions/checkout@v4  
+       with:
           fetch-depth: 0
 
       - name: Maven Build
-        run: mvn install
+        run: mvn install -DskipTests
 
   Testing:
     runs-on: ubuntu-latest
