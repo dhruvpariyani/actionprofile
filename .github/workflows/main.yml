@@ -42,7 +42,7 @@ jobs:
 
       - name: Checkstyle
         run: mvn checkstyle:checkstyle
-  security scan:
+  security-scan:
     runs-on: ubuntu-latest
     steps:
       - name: Code checkout
