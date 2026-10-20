@@ -96,6 +96,6 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           Image_tag: ${{ github.sha }}
         run: |
-          docker build -f Docker-files/app/multistage/Dockerfile -t $ECR_REGISTRY/ECR_REPOITIORY:$Image_tag .
+          docker build -f Docker-files/app/multistage/Dockerfile -t $ECR_REGISTRY/$ECR_REPOSITORY:$Image_tag .
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$Image_tag
           echo "Image pushed to Amazon ECR: $ECR_REGISTRY/$ECR_REPOSITORY:$Image_tag" >> $GITHUB_OUTPUT 
